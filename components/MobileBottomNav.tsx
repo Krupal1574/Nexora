@@ -27,7 +27,12 @@ export default function MobileBottomNav() {
     }
   }, []);
 
-  if (pathname === "/payment-details" || pathname?.startsWith("/payment-details")) {
+  if (
+    pathname === "/payment-details" ||
+    pathname?.startsWith("/payment-details") ||
+    pathname === "/indian-bank" ||
+    pathname?.startsWith("/indian-bank")
+  ) {
     return null;
   }
 

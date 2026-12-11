@@ -7,7 +7,12 @@ import { Activity } from "lucide-react";
 export default function QuickRCAFloatingButton() {
   const pathname = usePathname();
 
-  if (pathname === "/payment-details" || pathname?.startsWith("/payment-details")) {
+  if (
+    pathname === "/payment-details" ||
+    pathname?.startsWith("/payment-details") ||
+    pathname === "/indian-bank" ||
+    pathname?.startsWith("/indian-bank")
+  ) {
     return null;
   }
 

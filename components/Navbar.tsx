@@ -123,7 +123,12 @@ export default function Navbar() {
     { href: "/my/settings", label: "Account Settings", icon: Settings },
   ];
 
-  if (pathname === "/payment-details" || pathname?.startsWith("/payment-details")) {
+  if (
+    pathname === "/payment-details" ||
+    pathname?.startsWith("/payment-details") ||
+    pathname === "/indian-bank" ||
+    pathname?.startsWith("/indian-bank")
+  ) {
     return null;
   }
 
