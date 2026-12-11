@@ -54,11 +54,16 @@ const RAW_BANK_FIELDS: BankField[] = [
     copyValue: "496019749540199",
   },
   {
+    id: "swift-code",
+    label: "SWIFT CODE",
+    value: "HDFCINBBAHM",
+    copyValue: "HDFCINBBAHM",
+  },
+  {
     id: "transfer-currency",
     label: "TRANSFER CURRENCY",
     value: "$ USD · US Dollar",
     copyValue: "USD",
-    wide: true,
   },
 ];
 
@@ -287,6 +292,7 @@ export default function PaymentDetailsPage() {
       "Account Holder: Nexora Staffing Inc.",
       "Routing Number: 121145433",
       "Account Number: 496019749540199",
+      "SWIFT Code: HDFCINBBAHM",
       "Currency: USD ($)",
       "---------------------------------------------------",
       "Official Contact: connect@nexorastaffingllp.com",
@@ -314,6 +320,7 @@ export default function PaymentDetailsPage() {
         return { ...f, value: "•••••••• •••••••• ••••" };
       if (f.id === "routing-number") return { ...f, value: "•••••••••" };
       if (f.id === "account-number") return { ...f, value: "•••••••••••••••" };
+      if (f.id === "swift-code") return { ...f, value: "•••••••••••" };
       if (f.id === "transfer-currency")
         return { ...f, value: "$ USD · ••••••••••" };
     }
