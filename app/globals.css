@@ -1,34 +1,44 @@
 @import "tailwindcss";
 
-/* ─── Tailwind v4 CSS-first theme tokens ─────────────────────────────────── */
+/* ─── Tailwind v4 CSS-first theme tokens (Active: Christmas Palette) ─────── */
 @theme {
+  --color-nexora-cream: #F6F9FC;
+  --color-nexora-coal: #0F241B;
+  --color-nexora-orange: #C62828;
+  --color-nexora-blue: #7CB3D9;
+  --color-nexora-muted: #51635B;
+
+  --color-nexora-bg: var(--color-nexora-cream);
+  --color-nexora-surface: #ffffff;
+  --color-nexora-card: #ffffff;
+  --color-nexora-border: rgba(15, 36, 27, 0.12);
+}
+
+/* ─── Active Seasonal Palette: Christmas ─────────────────────────────────── */
+:root,
+:root[data-theme-season="christmas"] {
+  --nexora-cream: #F6F9FC;
+  --nexora-coal: #0F241B;
+  --nexora-orange: #C62828;
+  --nexora-blue: #7CB3D9;
+  --nexora-pine: #1B5E20;
+  --nexora-gold: #D97706;
+  --nexora-muted: #51635B;
+  --nexora-border-light: rgba(15, 36, 27, 0.12);
+  --nexora-border-dark: rgba(246, 249, 252, 0.14);
+  --nexora-glass-light: rgba(246, 249, 252, 0.80);
+  --nexora-glass-dark: rgba(15, 36, 27, 0.78);
+  --nexora-shadow-soft: 0 12px 40px rgba(15, 36, 27, 0.08);
+  --nexora-shadow-medium: 0 20px 60px rgba(15, 36, 27, 0.12);
+}
+
+/* ─── BACKUP: Original Nexora Palette (set data-theme-season="default" on <html> to restore) ─── */
+:root[data-theme-season="default"] {
   --color-nexora-cream: #F5F1E8;
   --color-nexora-coal: #171717;
   --color-nexora-orange: #F26A21;
   --color-nexora-blue: #8FB8D8;
   --color-nexora-muted: #77736D;
-  
-  --color-nexora-bg: var(--color-nexora-cream);
-  --color-nexora-surface: #ffffff;
-  --color-nexora-card: #ffffff;
-  --color-nexora-border: rgba(23, 23, 23, 0.12);
-}
-
-:root {
-  --nexora-cream: #F5F1E8;
-  --nexora-coal: #171717;
-  --nexora-orange: #F26A21;
-  --nexora-blue: #8FB8D8;
-  --nexora-muted: #77736D;
-  --nexora-border-light: rgba(23, 23, 23, 0.12);
-  --nexora-border-dark: rgba(245, 241, 232, 0.14);
-  --nexora-glass-light: rgba(245, 241, 232, 0.72);
-  --nexora-glass-dark: rgba(23, 23, 23, 0.72);
-  --nexora-shadow-soft: 0 12px 40px rgba(23, 23, 23, 0.08);
-  --nexora-shadow-medium: 0 20px 60px rgba(23, 23, 23, 0.12);
-}
-
-:root {
   --nexora-cream: #F5F1E8;
   --nexora-coal: #171717;
   --nexora-orange: #F26A21;
@@ -411,4 +421,109 @@ html { scroll-behavior: auto !important; }
 .writing-mode-vertical {
   writing-mode: vertical-rl;
   text-orientation: mixed;
+}
+
+/* ─── Christmas Seasonal Palette Overrides (disabled when data-theme-season="default") ─── */
+:root:not([data-theme-season="default"]) body {
+  background: linear-gradient(180deg, #F3F8FC 0%, #F9FBFE 50%, #F4F9F6 100%);
+}
+
+:root:not([data-theme-season="default"]) .bg-\[\#F5F1E8\],
+:root:not([data-theme-season="default"]) .bg-\[\#F5F1E8\]\/95,
+:root:not([data-theme-season="default"]) .bg-\[\#F5F1E8\]\/80,
+:root:not([data-theme-season="default"]) .bg-\[\#F5F1E8\]\/70,
+:root:not([data-theme-season="default"]) .bg-\[\#F5F1E8\]\/50 {
+  background-color: var(--nexora-cream);
+}
+
+:root:not([data-theme-season="default"]) .text-\[\#171717\],
+:root:not([data-theme-season="default"]) .text-\[\#171717\]\/90 {
+  color: var(--nexora-coal);
+}
+
+:root:not([data-theme-season="default"]) .text-\[\#F26A21\] {
+  color: #C62828;
+}
+
+:root:not([data-theme-season="default"]) .bg-\[\#F26A21\] {
+  background-color: #C62828;
+}
+
+:root:not([data-theme-season="default"]) .border-\[\#F26A21\],
+:root:not([data-theme-season="default"]) .border-\[\#F26A21\]\/40,
+:root:not([data-theme-season="default"]) .border-\[\#F26A21\]\/30,
+:root:not([data-theme-season="default"]) .border-\[\#F26A21\]\/20 {
+  border-color: rgba(198, 40, 40, 0.35);
+}
+
+:root:not([data-theme-season="default"]) .display .accent,
+:root:not([data-theme-season="default"]) .text-gradient {
+  background: linear-gradient(135deg, #C62828 0%, #D97706 60%, #1B5E20 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:root:not([data-theme-season="default"]) .eyebrow {
+  color: #1B5E20;
+}
+
+:root:not([data-theme-season="default"]) .btn-primary {
+  background: linear-gradient(135deg, #C62828 0%, #991B1B 65%, #1B5E20 100%);
+  color: #FFFFFF;
+}
+
+:root:not([data-theme-season="default"]) .btn-primary:hover {
+  box-shadow: 0 8px 26px rgba(198, 40, 40, 0.38), 0 0 18px rgba(217, 119, 6, 0.30);
+}
+
+:root:not([data-theme-season="default"]) .btn-ghost {
+  border-color: #1B5E20;
+  color: #1B5E20;
+}
+
+:root:not([data-theme-season="default"]) .btn-ghost:hover {
+  background: rgba(27, 94, 32, 0.08);
+  border-color: #C62828;
+  color: #C62828;
+}
+
+:root:not([data-theme-season="default"]) .row-link::before {
+  background: linear-gradient(135deg, #C62828 0%, #1B5E20 100%);
+}
+
+:root:not([data-theme-season="default"]) .scroll-line {
+  background: linear-gradient(180deg, #C62828, #D97706, #1B5E20);
+}
+
+:root:not([data-theme-season="default"]) ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #C62828, #1B5E20);
+}
+
+/* ─── Twinkling Christmas String Lights & Festive Shimmer ────────────────── */
+@keyframes nx-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.82); }
+}
+
+@keyframes nx-shimmer {
+  0% { transform: translateX(-120%) skewX(-15deg); }
+  100% { transform: translateX(220%) skewX(-15deg); }
+}
+
+@keyframes nx-festive-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.35), 0 12px 32px rgba(15, 36, 27, 0.22); }
+  50% { box-shadow: 0 0 0 8px rgba(198, 40, 40, 0), 0 14px 36px rgba(198, 40, 40, 0.3); }
+}
+
+.nx-light-bulb {
+  animation: nx-twinkle 1.7s ease-in-out infinite;
+}
+
+.nx-shimmer-sweep {
+  animation: nx-shimmer 2.8s ease-in-out infinite;
+}
+
+.nx-festive-pulse {
+  animation: nx-festive-pulse 2.6s ease-in-out infinite;
 }
