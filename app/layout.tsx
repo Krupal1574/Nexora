@@ -12,6 +12,7 @@ import SmoothScroll from "@/components/motion/SmoothScroll";
 import Preloader from "@/components/motion/Preloader";
 import QuickRCAModal from "@/components/QuickRCAModal";
 import QuickRCAFloatingButton from "@/components/QuickRCAFloatingButton";
+import ChristmasVibe from "@/components/ChristmasVibe";
 
 import { getSiteUrl } from "@/lib/site";
 
@@ -69,6 +70,7 @@ export default function RootLayout({
           <SmoothScroll>
           <CartProvider>
             <Navbar />
+            <ChristmasVibe />
             <main className="min-h-screen pt-16 lg:pt-20 pb-20 lg:pb-12">{children}</main>
             <Footer />
             <MobileBottomNav />

@@ -84,7 +84,7 @@ const productMeta: Record<
       "6 Interview Support",
       "365 days profile marketing",
       "Interview guarantee",
-      "After placement fees: 12%",
+      "After placement fees: 14%",
     ],
     badge: "BEST SELLER",
     icon: TrendingUp,

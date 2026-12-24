@@ -19,6 +19,7 @@ import {
 
 import { useCart } from "@/lib/cart";
 import { products as staticProducts } from "@/lib/shop";
+import ChristmasPromo from "@/components/home/ChristmasPromo";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -89,7 +90,7 @@ const productMeta: Record<
       "6 Interview Support",
       "365 days profile marketing",
       "Interview guarantee",
-      "After placement fees: 12%",
+      "After placement fees: 14%",
     ],
     badge: "BEST SELLER",
     icon: TrendingUp,
@@ -196,12 +197,12 @@ const productMeta: Record<
 // Product card
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Direct price mapping for core plans
-const planPriceOverrides: Record<string, number> = {
-  "application-guarantee": 1200,
-  "interview-coaching": 1500,
-  "ultimate-support": 2200,
-  "all-in-one": 3000,
+// Direct price & original (crossed-out) price mapping for core plans
+const planPriceOverrides: Record<string, { price: number; originalPrice: number }> = {
+  "application-guarantee": { price: 1200, originalPrice: 1500 },
+  "interview-coaching": { price: 1500, originalPrice: 1800 },
+  "ultimate-support": { price: 2200, originalPrice: 2500 },
+  "all-in-one": { price: 3000, originalPrice: 4000 },
 };
 
 function ProductCard({
@@ -225,17 +226,18 @@ function ProductCard({
 
   const Icon = meta?.icon ?? (staticProduct?.icon as typeof Rocket) ?? Briefcase;
 
-  const overridePrice = planPriceOverrides[product.slug];
-  const price = overridePrice ?? Number(product.price);
-  const originalPrice = overridePrice ?? (Number(product.originalPrice) || price);
+  const override = planPriceOverrides[product.slug];
+  const price = override ? override.price : Number(product.price);
+  const originalPrice = override
+    ? override.originalPrice
+    : Number(product.originalPrice) || price;
 
   const savings = Math.max(originalPrice - price, 0);
 
   const discount =
-    product.discount ||
-    Math.round(
-      ((originalPrice - price) / originalPrice) * 100
-    );
+    originalPrice > price
+      ? Math.round(((originalPrice - price) / originalPrice) * 100)
+      : product.discount || 0;
 
   const handleAddToCart = () => {
     /*
@@ -555,7 +557,8 @@ export default function ShopPage() {
           sub="Choose the perfect plan to accelerate your job search, optimize your profile, and land your dream role faster."
         />
 
-
+        {/* Christmas Promo Artwork */}
+        <ChristmasPromo />
 
         {/* Filters */}
         <section id="shop-products" className="mt-8 border-b border-[#E5E5E5] pb-3">

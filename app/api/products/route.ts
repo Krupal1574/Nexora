@@ -2,11 +2,11 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { products as fallbackProducts } from "@/lib/shop";
 
-const planPriceMap: Record<string, number> = {
-  "application-guarantee": 1200,
-  "interview-coaching": 1500,
-  "ultimate-support": 2200,
-  "all-in-one": 3000,
+const planPriceMap: Record<string, { price: number; originalPrice: number }> = {
+  "application-guarantee": { price: 1200, originalPrice: 1500 },
+  "interview-coaching": { price: 1500, originalPrice: 1800 },
+  "ultimate-support": { price: 2200, originalPrice: 2500 },
+  "all-in-one": { price: 3000, originalPrice: 4000 },
 };
 
 export async function GET() {
@@ -37,15 +37,18 @@ export async function GET() {
             });
         }
 
-        // Apply updated plan rates
+        // Apply updated plan rates & discount calculation
         products = products.map((prod: any) => {
-            const overridePrice = planPriceMap[prod.slug];
-            if (overridePrice !== undefined) {
+            const override = planPriceMap[prod.slug];
+            if (override !== undefined) {
+                const discount = Math.round(
+                    ((override.originalPrice - override.price) / override.originalPrice) * 100
+                );
                 return {
                     ...prod,
-                    price: overridePrice,
-                    originalPrice: overridePrice,
-                    discount: 0,
+                    price: override.price,
+                    originalPrice: override.originalPrice,
+                    discount,
                 };
             }
             return prod;

@@ -10,6 +10,8 @@ const plans = [
     name: "Application Guarantee",
     tag: "Great start",
     price: "$1,200",
+    originalPrice: "$1,500",
+    discountPercent: 20,
     href: "/shop?plan=application-guarantee#shop-products",
     highlight: false,
   },
@@ -18,6 +20,8 @@ const plans = [
     name: "Interview Coaching",
     tag: "Most chosen",
     price: "$1,500",
+    originalPrice: "$1,800",
+    discountPercent: 17,
     href: "/shop?plan=interview-coaching#shop-products",
     highlight: true, // orange accent — "best seller"
   },
@@ -26,6 +30,8 @@ const plans = [
     name: "Ultimate Support",
     tag: "Priority placement",
     price: "$2,200",
+    originalPrice: "$2,500",
+    discountPercent: 12,
     href: "/shop?plan=ultimate-support#shop-products",
     highlight: false,
   },
@@ -34,6 +40,8 @@ const plans = [
     name: "All In One",
     tag: "Lowest placement fee",
     price: "$3,000",
+    originalPrice: "$4,000",
+    discountPercent: 25,
     href: "/shop?plan=all-in-one#shop-products",
     highlight: false,
   },
@@ -64,7 +72,7 @@ const unlocks: { label: string; from: number }[] = [
 ];
 
 // After-placement fee per plan
-const placementFees = ["14%", "12%", "12%", "10%"];
+const placementFees = ["14%", "14%", "12%", "10%"];
 
 export default function PlansComparisonTable() {
   return (
@@ -126,13 +134,33 @@ export default function PlansComparisonTable() {
                     </h3>
                   </div>
                   <div>
-                    <div
-                      className={`text-2xl font-extrabold mb-3 ${
-                        plan.highlight ? "text-white" : "text-[#171717]"
-                      }`}
-                      style={{ fontFamily: "Space Grotesk, sans-serif" }}
-                    >
-                      {plan.price}
+                    <div className="flex items-baseline gap-2 flex-wrap mb-1">
+                      <span
+                        className={`text-2xl font-extrabold ${
+                          plan.highlight ? "text-white" : "text-[#171717]"
+                        }`}
+                        style={{ fontFamily: "Space Grotesk, sans-serif" }}
+                      >
+                        {plan.price}
+                      </span>
+                      <span
+                        className={`text-xs line-through font-medium ${
+                          plan.highlight ? "text-white/70" : "text-[#77736D]"
+                        }`}
+                      >
+                        {plan.originalPrice}
+                      </span>
+                    </div>
+                    <div className="mb-3">
+                      <span
+                        className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                          plan.highlight
+                            ? "bg-white/20 text-white"
+                            : "bg-[#F26A21]/10 text-[#F26A21]"
+                        }`}
+                      >
+                        {plan.discountPercent}% OFF
+                      </span>
                     </div>
                     <Link
                       href={plan.href}
